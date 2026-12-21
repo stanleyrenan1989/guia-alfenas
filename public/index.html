@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guia Comercial Alfenas</title>
+<meta name="claude:search" content="Guia Comercial Alfenas: catálogo de comércios e serviços da cidade com banners de parceiros, categorias com ícones (delivery, mercados, farmácias, beleza, imobiliárias, saúde) e botões de WhatsApp e Instagram em cada comércio. Parecido com um app de delivery ou lista de bairro.">
+<meta name="description" content="Guia Comercial Alfenas: conheça os comércios parceiros da cidade e fale direto pelo WhatsApp ou Instagram.">
+<meta property="og:title" content="Guia Comercial Alfenas">
+<meta property="og:description" content="Conheça os comércios parceiros de Alfenas e fale direto pelo WhatsApp ou Instagram.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏪%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8fa;--card:#fff;--ink:#14213d;--mut:#5b6678;--line:#dde3ea;--acc:#0b7a75;--sun:#ffc93c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1624;--card:#18223a;--ink:#eef2f8;--mut:#9aa6bb;--line:#2a3652;--acc:#3cc7bf}}
+[hidden]{display:none!important}*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.45}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+h1{font-size:1.4rem;margin:0;font-weight:800}
+input[type=search]{flex:1;max-width:260px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.banner{position:relative;overflow:hidden;border-radius:16px;height:190px}
+.track{display:flex;height:100%;transition:transform .5s}
+.slide{min-width:100%;padding:22px 26px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;position:relative;overflow:hidden}
+.slide .txt{position:relative;z-index:1;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.slide .sel{background:#ffffff2e;border:1px solid #ffffff55;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:600}
+.slide h2{margin:0;font-size:1.6rem;font-weight:800;line-height:1.1}.slide p{margin:0;max-width:32ch;opacity:.95}
+.slide .cta{margin-top:4px;background:#fff;color:#14213d;border-radius:999px;padding:6px 14px;font-weight:700;font-size:.85rem}
+.slide .big{font-size:5.2rem;line-height:1;position:relative;z-index:1;filter:drop-shadow(0 6px 10px #0004)}
+.slide::before{content:"";position:absolute;right:-50px;top:-60px;width:230px;height:230px;border-radius:50%;background:#ffffff1f}
+.slide::after{content:"";position:absolute;right:70px;bottom:-90px;width:170px;height:170px;border-radius:50%;background:#ffffff14}
+.slide.s2::before{border-radius:30px;transform:rotate(25deg)}.slide.s3::before{border-radius:0;transform:rotate(45deg);width:190px;height:190px}
+.slide.s4::after{border-radius:0;transform:rotate(30deg)}.slide.s5::before{width:300px;height:120px;border-radius:999px;top:-30px}
+.dots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:2}
+.dots i{width:8px;height:8px;padding:8px;box-sizing:content-box;background-clip:content-box;border-radius:50%;background-color:#fff6;cursor:pointer}.dots i.on{background-color:#fff}
+.cats{display:flex;gap:10px;overflow-x:auto;padding:4px 0 12px}
+.cats button{flex:0 0 auto;min-width:84px;display:flex;flex-direction:column;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 8px;border-radius:14px;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer}
+.cats .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;background:var(--bg)}
+.cats button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.cats button.on .ic{background:#ffffff26}
+nav{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px}
+nav button{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;border-radius:999px;font:inherit;cursor:pointer}
+nav button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.card .top{display:flex;gap:12px;align-items:center}.emoji{font-size:2rem}
+.card h3{margin:0;font-size:1.05rem}.cat{color:var(--mut);font-size:.85rem}
+.tag{display:inline-block;background:var(--sun);color:#14213d;border-radius:6px;padding:2px 8px;font-size:.8rem;font-weight:600;margin-right:4px}
+.oferta{font-weight:600;color:var(--acc)}
+.btn{margin-top:auto;text-align:center;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:10px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.empty{color:var(--mut);padding:24px 0}
+.acts{margin-top:auto;display:flex;gap:8px;padding-top:6px}.acts .btn{flex:1;margin-top:0}
+.btn.wa{background:#128c4a}.btn.ig{background:linear-gradient(45deg,#c2410c,#be185d,#7e22ce)}
+footer a{color:var(--acc);font-weight:600}
+footer{color:var(--mut);font-size:.85rem;padding:24px 0}
+.lk{margin-top:8px;font:inherit;font-size:.8rem;background:none;border:0;color:var(--mut);cursor:pointer;padding:6px 0;text-decoration:underline}
+.lg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.lg select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;max-width:170px}
+.lg input{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;max-width:170px}
+.adm{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;display:grid;gap:10px}
+.adm button{font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer;margin-right:6px}
+.adm .on,.adm .pub{background:var(--acc);color:#fff;border-color:var(--acc)}
+.adm .row{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:4px 0}
+.adm form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.adm label{display:grid;gap:3px;font-size:.85rem;color:var(--mut)}.adm .ck{display:flex;gap:6px;align-items:center}
+.adm input:not([type=checkbox]),.adm select{padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.btn.go{background:#1d4ed8}.acts{flex-wrap:wrap}.st button{background:none;border:0;padding:2px 3px;font-size:1.5rem;color:var(--mut);cursor:pointer}.st button.on{color:#e0a100}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>Guia Comercial Alfenas</h1><button id="adm" class="btn" hidden="" style="margin:0;padding:8px 12px">⚙️ Admin</button><input id="q" type="search" placeholder="Buscar comércio" aria-label="Buscar comércio"></header>
+  <div class="banner" aria-roledescription="carrossel"><div class="track" id="track"></div><div class="dots" id="dots"></div></div>
+  <section id="panel" hidden=""></section>
+  <nav id="nav"></nav>
+  <div class="cats" id="chips"></div>
+  <div class="grid" id="grid"></div>
+  <footer>Quer divulgar seu negócio? Fale com a gente pelo <span id="fw">WhatsApp</span>.<br><button id="cd" type="button" class="btn" style="margin:10px 0 0;padding:8px 14px">📣 Cadastre seu comércio</button>
+  <form id="cad" class="lg" hidden=""><input name="n" placeholder="Nome do estabelecimento" aria-label="Nome do estabelecimento" required><input name="e" placeholder="Endereço" aria-label="Endereço" required><input name="t" placeholder="Telefone com DDD" aria-label="Telefone" inputmode="tel" required><button class="btn" style="margin:0;padding:8px 14px">Enviar pelo WhatsApp</button></form><br><button id="lk" type="button" class="lk">🔒 Acesso restrito</button>
+  <form id="lg" class="lg" hidden=""><input name="s" type="password" placeholder="Senha" autocomplete="current-password" aria-label="Senha" required><button class="btn" style="margin:0;padding:8px 14px">Entrar</button><span id="lm" role="status"></span></form></footer>
+</div>
+<script type="application/json" id="dados">{"categorias":[{"nome":"Delivery","emoji":"🍕"},{"nome":"Mercados","emoji":"🛒"},{"nome":"Farmácias","emoji":"💊"},{"nome":"Beleza","emoji":"💅"},{"nome":"Imobiliárias","emoji":"🏡"},{"nome":"Saúde","emoji":"🩺"}],"banners":[{"selo":"Parceiro Delivery","titulo":"Pizzaria Bella Massa","texto":"Leve 2 pizzas e ganhe 30% off na segunda","cor":"linear-gradient(120deg,#b91c1c,#f97316)","emoji":"🍕","cat":"Delivery","cls":"s1"},{"selo":"Parceiro Farmácia","titulo":"Farmácia Vida","texto":"Entrega grátis em compras acima de R$ 40","cor":"linear-gradient(120deg,#047857,#34d399)","emoji":"💊","cat":"Farmácias","cls":"s2"},{"selo":"Parceiro Imobiliária","titulo":"Imobiliária Sul de Minas","texto":"Avaliação gratuita do seu imóvel","cor":"linear-gradient(120deg,#14213d,#3b5bdb)","emoji":"🏡","cat":"Imobiliárias","cls":"s3"},{"selo":"Parceiro Beleza","titulo":"Studio Aline","texto":"Primeira visita com 15% de desconto","cor":"linear-gradient(120deg,#9d174d,#c084fc)","emoji":"💅","cat":"Beleza","cls":"s4"},{"selo":"Parceiro Saúde","titulo":"Clínica Bem Estar","texto":"Check-up completo com condição especial","cor":"linear-gradient(120deg,#0e7490,#22d3ee)","emoji":"🩺","cat":"Saúde","cls":"s5"},{"selo":"","titulo":"Salão da Natália","texto":"Sempre bela","emoji":"💇‍♀️","cat":"Beleza","cor":"linear-gradient(120deg,#9d174d,#c084fc)","cls":"s1"}],"estabelecimentos":[{"id":"a1","nome":"Pizzaria Bella Massa","categoria":"Delivery","descricao":"Pizzas artesanais no forno a lenha","oferta":"2ª pizza com 30% off","endereco":"Rua das Flores, 120","whatsapp":"5500000000001","emoji":"🍕","promocao":true,"maisVendido":false,"freteGratis":true,"parceiro":true,"pedidos":320},{"id":"a2","nome":"Burguer do Zé","categoria":"Delivery","descricao":"Hambúrguer artesanal e batata rústica","oferta":"","endereco":"Av. Central, 45","whatsapp":"5500000000002","emoji":"🍔","promocao":false,"maisVendido":true,"freteGratis":false,"parceiro":true,"pedidos":410},{"id":"a3","nome":"Farmácia Vida","categoria":"Farmácias","descricao":"Medicamentos e perfumaria, entrega rápida","oferta":"Entrega grátis acima de R$ 40","endereco":"Praça da Matriz, 8","whatsapp":"5500000000003","emoji":"💊","promocao":true,"maisVendido":true,"freteGratis":true,"parceiro":true,"pedidos":205},{"id":"a4","nome":"Mercado Bom Preço","categoria":"Mercados","descricao":"Hortifruti, açougue e mercearia","oferta":"Hortifruti com 20% off às quartas","endereco":"Rua Sete, 300","whatsapp":"5500000000004","emoji":"🛒","promocao":true,"maisVendido":true,"freteGratis":false,"parceiro":true,"pedidos":280},{"id":"a5","nome":"Studio Aline","categoria":"Beleza","descricao":"Cabelo, unhas e design de sobrancelha","oferta":"Primeira visita com 15% off","endereco":"Rua Nova, 77","whatsapp":"5500000000005","emoji":"💅","promocao":true,"maisVendido":false,"freteGratis":false,"parceiro":true,"pedidos":90},{"id":"a6","nome":"Salão Nova Era","categoria":"Beleza","descricao":"Cortes, coloração e barba","oferta":"","endereco":"Av. Brasil, 510","whatsapp":"5500000000006","emoji":"💈","promocao":false,"maisVendido":false,"freteGratis":false,"parceiro":true,"pedidos":120},{"id":"a7","nome":"Imobiliária Sul de Minas","categoria":"Imobiliárias","descricao":"Venda e locação de casas e apartamentos","oferta":"Avaliação gratuita do imóvel","endereco":"Rua XV de Novembro, 210","whatsapp":"5500000000007","emoji":"🏡","promocao":true,"maisVendido":false,"freteGratis":false,"parceiro":true,"pedidos":45},{"id":"a8","nome":"Casa Certa Imóveis","categoria":"Imobiliárias","descricao":"Terrenos, aluguéis e financiamento","oferta":"","endereco":"Av. Governador Valadares, 90","whatsapp":"5500000000008","emoji":"🔑","promocao":false,"maisVendido":false,"freteGratis":false,"parceiro":true,"pedidos":38},{"id":"a9","nome":"Clínica Bem Estar","categoria":"Saúde","descricao":"Clínica geral, exames e check-up","oferta":"Check-up com condição especial","endereco":"Rua Dr. Silva, 150","whatsapp":"5500000000009","emoji":"🩺","promocao":true,"maisVendido":false,"freteGratis":false,"parceiro":true,"pedidos":72},{"id":"a10","nome":"Odonto Sorriso","categoria":"Saúde","descricao":"Dentista, limpeza e clareamento","oferta":"","endereco":"Praça Getúlio Vargas, 33","whatsapp":"5500000000010","emoji":"🦷","promocao":false,"maisVendido":true,"freteGratis":false,"parceiro":true,"pedidos":98},{"nome":"Salão da natalia","categoria":"Beleza","descricao":"","oferta":"","endereco":"Rua plinio leite da silva 1251","whatsapp":"5535997172554","emoji":"💇‍♀️","pedidos":0,"parceiro":true,"promocao":true,"maisVendido":false,"freteGratis":false,"id":"a1797685979948","instagram":"@natalia_natty"}]}</script>
+<script>
+const SRC="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+const SAMPLE=JSON.parse(document.getElementById("dados").textContent);
+const GUIA_WHATS="5535997172554"; // WhatsApp do guia para quem quer divulgar: 55 + DDD + número, só dígitos
+const waOk=n=>/^55[1-9]\d{9,10}$/.test(String(n||"").replace(/\D/g,""));
+const igUser=s=>{const u=String(s||"").trim().replace(/^.*instagram\.com\//i,"").replace(/^@/,"").replace(/[/?#].*$/,"");return /^[A-Za-z0-9._]{1,30}$/.test(u)?u:""};
+function acoes(e){
+  const wa=String(e.whatsapp||"").replace(/\D/g,""),ig=igUser(e.instagram),b=[];
+  if(waOk(wa))b.push(`<a class="btn wa" target="_blank" rel="noopener" aria-label="WhatsApp de ${esc(e.nome)}" href="https://wa.me/${wa}?text=${encodeURIComponent("Olá! Vi vocês no Guia Comercial Alfenas.")}">WhatsApp</a>`);
+  if(ig)b.push(`<a class="btn ig" target="_blank" rel="noopener" aria-label="Instagram de ${esc(e.nome)}" href="https://instagram.com/${ig}">Instagram</a>`);
+  const end=String(e.endereco||"").trim();
+  if(end)b.push(`<a class="btn go" target="_blank" rel="noopener" aria-label="Rota até ${esc(e.nome)}" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(end+", Alfenas - MG")}">📍 Como chegar</a>`);
+  return b.length?`<div class="acts">${b.join("")}</div>`:"";
+}
+let NOTAS={},UID=null,DB=null,pronto=false,avMsg="";
+function estrelas(e){
+  if(!DB)return "";
+  const v=Object.values(NOTAS).map(n=>n[e.id]).filter(n=>n>=1&&n<=5),meu=(NOTAS[UID]||{})[e.id]||0;
+  const m=v.length?`${(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1).replace(".",",")} ★ (${v.length})`:"Sem avaliações";
+  return `<div class="st"><div class="cat">${m} · Sua nota:</div>${[1,2,3,4,5].map(n=>`<button type="button" data-id="${esc(e.id)}" data-s="${n}" class="${n<=meu?"on":""}" aria-label="${n} estrela(s)">★</button>`).join("")}<span class="cat" role="status">${avMsg===e.id?"Não foi possível salvar":""}</span></div>`;
+}
+let SENHA="";
+async function api(corpo){
+  const r=await fetch("/api",corpo?{method:"POST",body:JSON.stringify(corpo)}:{cache:"no-store"});
+  if(!r.ok)throw new Error(r.status===401?"Senha incorreta.":"Servidor indisponível.");
+  return r.json();
+}
+async function servidor(){
+  try{UID=localStorage.getItem("uid")}catch{}
+  if(!UID){UID=Math.random().toString(36).slice(2)+Date.now().toString(36);try{localStorage.setItem("uid",UID)}catch{}}
+  try{const x=await api();if(x.dados){D=x.dados;banners()}NOTAS=x.notas;DB=true;pronto=true;render()}catch{}
+  $("grid").onclick=async ev=>{const d=ev.target.dataset;if(!d.s||!pronto)return;pronto=false;avMsg="";
+    const v={...NOTAS[UID],[d.id]:+d.s};
+    try{await api({acao:"nota",uid:UID,id:d.id,n:+d.s});NOTAS[UID]=v}catch{avMsg=d.id}pronto=true;render()};
+}
+let CATS=[];const mkCats=()=>{CATS=[["","Todos","✨"],...D.categorias.map(c=>[c.nome,c.nome,c.emoji])]};
+const FILTROS=[["parceiros","Todos parceiros"],["promocoes","Promoções"],["vendidos","Mais vendidos"],["frete","Frete grátis"],["pedidos","Mais pedidos"]];
+let D={banners:[],estabelecimentos:[]},filtro="parceiros",cat="",busca="",slide=0,timer;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+async function init(){
+  D=structuredClone(SAMPLE);D.categorias=D.categorias||[];
+  $("nav").innerHTML=FILTROS.map(([k,t])=>`<button data-k="${k}">${t}</button>`).join("");
+  $("nav").onclick=e=>{const k=e.target.dataset.k;if(k)setFiltro(k)};
+  $("q").oninput=e=>{busca=e.target.value.toLowerCase();render()};
+  if(waOk(GUIA_WHATS))$("fw").outerHTML=`<a href="https://wa.me/${GUIA_WHATS.replace(/\D/g,"")}" target="_blank" rel="noopener">WhatsApp</a>`;
+  banners();setFiltro("parceiros");cadastro();admin();servidor();
+}
+function setFiltro(k){filtro=k;document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.k===k));render()}
+function banners(){
+  $("track").innerHTML=D.banners.map(b=>`<div class="slide ${esc(b.cls)}" style="background:${String(b.img||"").startsWith("data:image/")?`linear-gradient(#0007,#0007),url('${esc(b.img)}') center/cover`:esc(b.cor)}" data-c="${esc(b.cat)}"><div class="txt"><span class="sel">${esc(b.selo)}</span><h2>${esc(b.titulo)}</h2><p>${esc(b.texto)}</p><span class="cta">Ver parceiro</span></div><div class="big" aria-hidden="true">${b.img?"":esc(b.emoji)}</div></div>`).join("");
+  $("dots").innerHTML=D.banners.map((_,i)=>`<i data-i="${i}"></i>`).join("");
+  $("track").onclick=e=>{const c=e.target.closest(".slide")?.dataset.c;if(c!==undefined){setFiltro("parceiros");cat=c;render();$("chips").scrollIntoView({behavior:"smooth",block:"nearest"})}};
+  $("dots").onclick=e=>{if(e.target.dataset.i)go(+e.target.dataset.i)};
+  go(0);
+}
+function go(i){
+  const n=D.banners.length;if(!n)return;slide=(i+n)%n;
+  $("track").style.transform=`translateX(-${slide*100}%)`;
+  [...$("dots").children].forEach((d,j)=>d.classList.toggle("on",j===slide));
+  clearInterval(timer);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)timer=setInterval(()=>go(slide+1),5000);
+}
+function lista(){
+  let l=D.estabelecimentos.filter(e=>(e.nome+e.categoria+e.descricao).toLowerCase().includes(busca));
+  if(filtro==="promocoes")l=l.filter(e=>e.promocao);
+  if(filtro==="vendidos")l=l.filter(e=>e.maisVendido);
+  if(filtro==="frete")l=l.filter(e=>e.freteGratis);
+  if(cat)l=l.filter(e=>e.categoria===cat);
+  if(filtro==="pedidos")l=[...l].sort((a,b)=>b.pedidos-a.pedidos).slice(0,10);
+  if(filtro==="parceiros")l=l.filter(e=>e.parceiro);
+  return l;
+}
+function render(){
+  mkCats();if(cat&&!CATS.some(c=>c[0]===cat))cat="";
+  const ch=$("chips");if(ch){
+    ch.innerHTML=CATS.map(([k,t,i])=>`<button data-c="${esc(k)}" class="${k===cat?"on":""}"><span class="ic" aria-hidden="true">${i}</span>${esc(t)}</button>`).join("");
+    ch.onclick=e=>{const b=e.target.closest("button");if(b){cat=b.dataset.c;render()}};
+  }
+  const l=lista();
+  $("grid").innerHTML=l.length?l.map(e=>`<article class="card"><div class="top"><span class="emoji">${esc(e.emoji)}</span><div><h3>${esc(e.nome)}</h3><span class="cat">${esc(e.categoria)}</span></div></div>
+  <div>${e.promocao?'<span class="tag">Promoção</span>':""}${e.maisVendido?'<span class="tag">Mais vendido</span>':""}${e.freteGratis?'<span class="tag">Frete grátis</span>':""}</div>
+  <div>${esc(e.descricao)}</div>${e.oferta?`<div class="oferta">${esc(e.oferta)}</div>`:""}<div class="cat">${esc(e.endereco)}</div>
+  ${estrelas(e)}${acoes(e)}</article>`).join(""):'<p class="empty">Nenhum comércio encontrado para este filtro.</p>';
+}
+const FE=[["nome","Nome"],["categoria","Categoria","sel"],["descricao","Descrição"],["oferta","Oferta (opcional)"],["endereco","Endereço"],["whatsapp","WhatsApp (55 + DDD + número)"],["instagram","Instagram (@usuario)"],["emoji","Emoji"],["pedidos","Pedidos","num"],["parceiro","Parceiro (aparece na lista principal)","chk"],["promocao","Promoção","chk"],["maisVendido","Mais vendido","chk"],["freteGratis","Frete grátis","chk"]];
+const FB=[["selo","Selo (ex.: Parceiro Delivery)"],["titulo","Título"],["texto","Texto"],["emoji","Emoji"],["cat","Categoria","sel"],["cor","Cor","cor"],["img","📤 Enviar imagem do computador","img"]];
+const FC=[["nome","Nome da categoria"],["emoji","Emoji (ex.: 🍕)"]];
+const CORES=[["Vermelho","linear-gradient(120deg,#b91c1c,#f97316)"],["Verde","linear-gradient(120deg,#047857,#34d399)"],["Azul","linear-gradient(120deg,#14213d,#3b5bdb)"],["Rosa","linear-gradient(120deg,#9d174d,#c084fc)"],["Turquesa","linear-gradient(120deg,#0e7490,#22d3ee)"],["Dourado","linear-gradient(120deg,#b45309,#fbbf24)"]];
+let tab="e",ed=null,cf=null,dirty=false,AP,aviso="";
+const cur=()=>tab==="e"?[D.estabelecimentos,FE]:tab==="c"?[D.categorias,FC]:[D.banners,FB];
+const emUso=n=>D.estabelecimentos.some(e=>e.categoria===n)||D.banners.some(b=>b.cat===n);
+function fld([k,t,ty],v){const n=`name="${k}"`;
+  if(ty==="chk")return `<label class="ck"><input type="checkbox" ${n} ${v?"checked":""}> ${t}</label>`;
+  if(ty==="img")return `<label>${t}<input type="file" name="img" accept="image/*">${v?'<span class="ck"><input type="checkbox" name="semimg"> Remover imagem atual</span>':""}</label>`;
+  if(ty==="sel")return `<label>${t}<select ${n}>${CATS.slice(1).map(c=>`<option value="${esc(c[0])}" ${c[0]===v?"selected":""}>${esc(c[0])}</option>`).join("")}</select></label>`;
+  if(ty==="cor")return `<label>${t}<select ${n}>${CORES.map(c=>`<option value="${esc(c[1])}" ${c[1]===v?"selected":""}>${c[0]}</option>`).join("")}</select></label>`;
+  return `<label>${t}<input ${n} type="${ty==="num"?"number":"text"}" value="${esc(v)}" ${k==="nome"||k==="titulo"?"required":""}></label>`}
+function paint(){mkCats();const [L,F]=cur(),it=ed==="new"?(tab==="e"?{parceiro:true}:{}):L[ed];
+  $("panel").innerHTML=`<div class="adm"><div>${[["e","Estabelecimentos"],["b","Banners"],["c","Categorias"]].map(([k,t])=>`<button type="button" data-t="${k}" class="${k===tab?"on":""}">${t}</button>`).join("")}</div>
+  ${L.map((x,i)=>`<div class="row"><span>${esc(x.emoji)} ${esc(x.nome||x.titulo)}</span><span><button type="button" data-e="${i}">Editar</button><button type="button" data-d="${i}">${cf===i?"Confirmar?":"Excluir"}</button></span></div>`).join("")}
+  ${ed===null?`<div><button type="button" data-e="new">+ Adicionar</button></div>`:`<form id="f">${F.map(f=>fld(f,it[f[0]])).join("")}<div><button class="on">Salvar</button><button type="button" data-x="1">Cancelar</button></div></form>`}
+  <div><button type="button" data-p="1" class="pub">Publicar alterações${dirty?" ●":""}</button><span id="msg" role="status">${esc(aviso)}</span></div></div>`}
+async function pub(){$("msg").textContent=" Publicando…";
+  try{await api({acao:"salvar",senha:SENHA,dados:D});dirty=false;aviso=" Publicado!";paint()}catch(e){$("msg").textContent=" "+e.message}}
+async function admin(){let u,dono=false;
+  try{u=await claude.use("user");AP=await claude.use("artifact");dono=!!(u&&AP&&await u.canEdit())}catch{}
+  const abre=()=>{$("adm").hidden=false;$("lk").hidden=true;$("lg").hidden=true};
+  $("lk").onclick=()=>{$("lg").hidden=!$("lg").hidden};
+  $("lg").onsubmit=async ev=>{ev.preventDefault();const p=ev.target.elements.s.value;
+    try{await api({acao:"login",senha:p});SENHA=p;abre()}catch(e){$("lm").textContent=e.message}};
+  $("adm").onclick=()=>{$("panel").hidden=!$("panel").hidden;paint()};
+  $("adm").dataset.ready="1";
+  $("panel").onclick=e=>{const d=e.target.dataset,[L]=cur();if(!Object.keys(d).length)return;aviso="";
+    if(d.t){tab=d.t;ed=cf=null}
+    else if(d.e!==undefined)ed=d.e==="new"?"new":+d.e;
+    else if(d.d!==undefined){if(cf===+d.d){if(tab==="c"&&emUso(L[cf].nome)){aviso="Não dá para excluir: há estabelecimentos ou banners nesta categoria. Mude-os de categoria antes.";cf=null}else{L.splice(cf,1);cf=null;dirty=true;render();banners()}}else cf=+d.d}
+    else if(d.x)ed=null;
+    else if(d.p){pub();return}
+    paint()};
+  $("panel").onsubmit=async ev=>{ev.preventDefault();const [L,F]=cur(),f=new FormData(ev.target),o=ed==="new"?{}:{...L[ed]};
+    const arq=f.get("img");if(arq&&arq.size){try{o.img=await reduz(arq)}catch{$("msg").textContent=" Não consegui ler essa imagem. Use JPG ou PNG.";return}}else if(f.has("semimg"))delete o.img;
+    F.forEach(([k,,t])=>{if(t!=="img")o[k]=t==="chk"?f.has(k):t==="num"?+f.get(k)||0:String(f.get(k)).trim()});
+    if(tab==="c"){const antigo=ed==="new"?null:L[ed].nome;
+      if(!o.nome||L.some((c,i)=>c.nome.toLowerCase()===o.nome.toLowerCase()&&i!==ed)){aviso="Já existe uma categoria com esse nome.";paint();return}
+      if(antigo&&antigo!==o.nome){D.estabelecimentos.forEach(x=>{if(x.categoria===antigo)x.categoria=o.nome});D.banners.forEach(x=>{if(x.cat===antigo)x.cat=o.nome});if(cat===antigo)cat=o.nome}}
+    if(tab==="e")o.whatsapp=o.whatsapp.replace(/\D/g,"");
+    if(ed==="new"){if(tab==="e")o.id="a"+Date.now();else if(tab==="b")o.cls="s"+(L.length%5+1);L.push(o)}else L[ed]=o;
+    ed=null;dirty=true;render();banners();paint()}}
+async function reduz(file){
+  const i=await createImageBitmap(file),k=Math.min(1,1000/i.width),c=document.createElement("canvas");
+  c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);
+  return c.toDataURL("image/jpeg",.75);
+}
+function cadastro(){
+  const f=$("cad");$("cd").onclick=()=>{f.hidden=!f.hidden};
+  f.onsubmit=ev=>{ev.preventDefault();const g=new FormData(f);
+    window.open("https://wa.me/"+GUIA_WHATS+"?text="+encodeURIComponent(`Olá! Quero cadastrar meu estabelecimento no Guia Comercial Alfenas.\nNome: ${g.get("n")}\nEndereço: ${g.get("e")}\nTelefone: ${g.get("t")}`),"_blank","noopener")}}
+init();
+</script></body></html>
