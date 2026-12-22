@@ -65,6 +65,10 @@ footer{color:var(--mut);font-size:.85rem;padding:24px 0}
 .adm label{display:grid;gap:3px;font-size:.85rem;color:var(--mut)}.adm .ck{display:flex;gap:6px;align-items:center}
 .adm input:not([type=checkbox]),.adm select{padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
 .btn.go{background:#1d4ed8}.acts{flex-wrap:wrap}.st button{background:none;border:0;padding:2px 3px;font-size:1.5rem;color:var(--mut);cursor:pointer}.st button.on{color:#e0a100}
+.logo{width:48px;height:48px;border-radius:12px;object-fit:contain;background:#fff;border:1px solid var(--line);flex:0 0 auto}
+.tit{font-weight:700;color:var(--mut);font-size:.9rem;margin:6px 0 0}
+.adm small{color:var(--mut);font-size:.78rem}
+.adm .row .logo{width:26px;height:26px;border-radius:6px;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -74,6 +78,7 @@ footer{color:var(--mut);font-size:.85rem;padding:24px 0}
   <section id="panel" hidden=""></section>
   <nav id="nav"></nav>
   <div class="cats" id="chips"></div>
+  <div class="tit" id="tit"></div>
   <div class="grid" id="grid"></div>
   <footer>Quer divulgar seu negócio? Fale com a gente pelo <span id="fw">WhatsApp</span>.<br><button id="cd" type="button" class="btn" style="margin:10px 0 0;padding:8px 14px">📣 Cadastre seu comércio</button>
   <form id="cad" class="lg" hidden=""><input name="n" placeholder="Nome do estabelecimento" aria-label="Nome do estabelecimento" required><input name="e" placeholder="Endereço" aria-label="Endereço" required><input name="t" placeholder="Telefone com DDD" aria-label="Telefone" inputmode="tel" required><button class="btn" style="margin:0;padding:8px 14px">Enviar pelo WhatsApp</button></form><br><button id="lk" type="button" class="lk">🔒 Acesso restrito</button>
@@ -143,8 +148,15 @@ function go(i){
   [...$("dots").children].forEach((d,j)=>d.classList.toggle("on",j===slide));
   clearInterval(timer);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)timer=setInterval(()=>go(slide+1),5000);
 }
+const ico=e=>String(e.logo||"").startsWith("data:image/")?`<img class="logo" src="${esc(e.logo)}" alt="" width="48" height="48">`:`<span class="emoji">${esc(e.emoji)}</span>`;
+function destaques(){
+  const p=D.estabelecimentos.filter(e=>e.parceiro);
+  let d=p.filter(e=>e.destaque);
+  if(!d.length)d=[...p].sort((a,b)=>(b.pedidos||0)-(a.pedidos||0));
+  return d.slice(0,5);
+}
 function lista(){
-  let l=D.estabelecimentos.filter(e=>(e.nome+e.categoria+e.descricao).toLowerCase().includes(busca));
+  let l=(!cat&&!busca?destaques():D.estabelecimentos).filter(e=>(e.nome+e.categoria+e.descricao).toLowerCase().includes(busca));
   if(filtro==="promocoes")l=l.filter(e=>e.promocao);
   if(filtro==="vendidos")l=l.filter(e=>e.maisVendido);
   if(filtro==="frete")l=l.filter(e=>e.freteGratis);
@@ -160,27 +172,29 @@ function render(){
     ch.onclick=e=>{const b=e.target.closest("button");if(b){cat=b.dataset.c;render()}};
   }
   const l=lista();
-  $("grid").innerHTML=l.length?l.map(e=>`<article class="card"><div class="top"><span class="emoji">${esc(e.emoji)}</span><div><h3>${esc(e.nome)}</h3><span class="cat">${esc(e.categoria)}</span></div></div>
-  <div>${e.promocao?'<span class="tag">Promoção</span>':""}${e.maisVendido?'<span class="tag">Mais vendido</span>':""}${e.freteGratis?'<span class="tag">Frete grátis</span>':""}</div>
+  const tt=$("tit");if(tt)tt.textContent=cat?cat:busca?"Resultados da busca":"⭐ Destaques · toque em uma categoria para ver todos os comércios";
+  $("grid").innerHTML=l.length?l.map(e=>`<article class="card"><div class="top">${ico(e)}<div><h3>${esc(e.nome)}</h3><span class="cat">${esc(e.categoria)}</span></div></div>
+  <div>${e.destaque?'<span class="tag">⭐ Destaque</span>':""}${e.promocao?'<span class="tag">Promoção</span>':""}${e.maisVendido?'<span class="tag">Mais vendido</span>':""}${e.freteGratis?'<span class="tag">Frete grátis</span>':""}</div>
   <div>${esc(e.descricao)}</div>${e.oferta?`<div class="oferta">${esc(e.oferta)}</div>`:""}<div class="cat">${esc(e.endereco)}</div>
   ${estrelas(e)}${acoes(e)}</article>`).join(""):'<p class="empty">Nenhum comércio encontrado para este filtro.</p>';
 }
-const FE=[["nome","Nome"],["categoria","Categoria","sel"],["descricao","Descrição"],["oferta","Oferta (opcional)"],["endereco","Endereço"],["whatsapp","WhatsApp (55 + DDD + número)"],["instagram","Instagram (@usuario)"],["emoji","Emoji"],["pedidos","Pedidos","num"],["parceiro","Parceiro (aparece na lista principal)","chk"],["promocao","Promoção","chk"],["maisVendido","Mais vendido","chk"],["freteGratis","Frete grátis","chk"]];
-const FB=[["selo","Selo (ex.: Parceiro Delivery)"],["titulo","Título"],["texto","Texto"],["emoji","Emoji"],["cat","Categoria","sel"],["cor","Cor","cor"],["img","📤 Enviar imagem do computador","img"]];
+const FE=[["nome","Nome"],["categoria","Categoria","sel"],["descricao","Descrição"],["oferta","Oferta (opcional)"],["endereco","Endereço"],["whatsapp","WhatsApp (55 + DDD + número)"],["instagram","Instagram (@usuario)"],["logo","🖼️ Logo da empresa (substitui o emoji)","img","Tamanho ideal: 400×400 px (quadrado). JPG ou PNG, até 5 MB. O sistema reduz sozinho."],["emoji","Emoji (aparece só se não tiver logo)"],["pedidos","Pedidos","num"],["parceiro","Parceiro (aparece em Todos parceiros)","chk"],["destaque","⭐ Destaque na tela inicial (anúncio pago, máx. 5)","chk"],["promocao","Promoção","chk"],["maisVendido","Mais vendido","chk"],["freteGratis","Frete grátis","chk"]];
+const FB=[["selo","Selo (ex.: Parceiro Delivery)"],["titulo","Título"],["texto","Texto"],["emoji","Emoji"],["cat","Categoria","sel"],["cor","Cor","cor"],["img","📤 Enviar imagem do computador","img","Tamanho ideal: 1000×400 px (horizontal). JPG ou PNG, até 5 MB."]];
 const FC=[["nome","Nome da categoria"],["emoji","Emoji (ex.: 🍕)"]];
 const CORES=[["Vermelho","linear-gradient(120deg,#b91c1c,#f97316)"],["Verde","linear-gradient(120deg,#047857,#34d399)"],["Azul","linear-gradient(120deg,#14213d,#3b5bdb)"],["Rosa","linear-gradient(120deg,#9d174d,#c084fc)"],["Turquesa","linear-gradient(120deg,#0e7490,#22d3ee)"],["Dourado","linear-gradient(120deg,#b45309,#fbbf24)"]];
 let tab="e",ed=null,cf=null,dirty=false,AP,aviso="";
 const cur=()=>tab==="e"?[D.estabelecimentos,FE]:tab==="c"?[D.categorias,FC]:[D.banners,FB];
 const emUso=n=>D.estabelecimentos.some(e=>e.categoria===n)||D.banners.some(b=>b.cat===n);
-function fld([k,t,ty],v){const n=`name="${k}"`;
+function fld([k,t,ty,h],v){const n=`name="${k}"`;
   if(ty==="chk")return `<label class="ck"><input type="checkbox" ${n} ${v?"checked":""}> ${t}</label>`;
-  if(ty==="img")return `<label>${t}<input type="file" name="img" accept="image/*">${v?'<span class="ck"><input type="checkbox" name="semimg"> Remover imagem atual</span>':""}</label>`;
+  if(ty==="img")return `<label>${t}<input type="file" name="${k}" accept="image/*">${h?`<small>${h}</small>`:""}${v?`<span class="ck"><input type="checkbox" name="sem_${k}"> Remover imagem atual</span>`:""}</label>`;
   if(ty==="sel")return `<label>${t}<select ${n}>${CATS.slice(1).map(c=>`<option value="${esc(c[0])}" ${c[0]===v?"selected":""}>${esc(c[0])}</option>`).join("")}</select></label>`;
   if(ty==="cor")return `<label>${t}<select ${n}>${CORES.map(c=>`<option value="${esc(c[1])}" ${c[1]===v?"selected":""}>${c[0]}</option>`).join("")}</select></label>`;
   return `<label>${t}<input ${n} type="${ty==="num"?"number":"text"}" value="${esc(v)}" ${k==="nome"||k==="titulo"?"required":""}></label>`}
 function paint(){mkCats();const [L,F]=cur(),it=ed==="new"?(tab==="e"?{parceiro:true}:{}):L[ed];
   $("panel").innerHTML=`<div class="adm"><div>${[["e","Estabelecimentos"],["b","Banners"],["c","Categorias"]].map(([k,t])=>`<button type="button" data-t="${k}" class="${k===tab?"on":""}">${t}</button>`).join("")}</div>
-  ${L.map((x,i)=>`<div class="row"><span>${esc(x.emoji)} ${esc(x.nome||x.titulo)}</span><span><button type="button" data-e="${i}">Editar</button><button type="button" data-d="${i}">${cf===i?"Confirmar?":"Excluir"}</button></span></div>`).join("")}
+  ${tab==="e"?`<div class="cat">⭐ Destaques na tela inicial: ${L.filter(x=>x.destaque).length}/5</div>`:""}
+  ${L.map((x,i)=>`<div class="row"><span>${x.logo?`<img class="logo" src="${esc(x.logo)}" alt="">`:esc(x.emoji)} ${esc(x.nome||x.titulo)}</span><span>${tab==="e"?`<button type="button" data-f="${i}" aria-label="Destaque" title="Destaque" class="${x.destaque?"on":""}">${x.destaque?"⭐":"☆"}</button>`:""}<button type="button" data-e="${i}">Editar</button><button type="button" data-d="${i}">${cf===i?"Confirmar?":"Excluir"}</button></span></div>`).join("")}
   ${ed===null?`<div><button type="button" data-e="new">+ Adicionar</button></div>`:`<form id="f">${F.map(f=>fld(f,it[f[0]])).join("")}<div><button class="on">Salvar</button><button type="button" data-x="1">Cancelar</button></div></form>`}
   <div><button type="button" data-p="1" class="pub">Publicar alterações${dirty?" ●":""}</button><span id="msg" role="status">${esc(aviso)}</span></div></div>`}
 async function pub(){$("msg").textContent=" Publicando…";
@@ -197,19 +211,26 @@ async function admin(){let u,dono=false;
     if(d.t){tab=d.t;ed=cf=null}
     else if(d.e!==undefined)ed=d.e==="new"?"new":+d.e;
     else if(d.d!==undefined){if(cf===+d.d){if(tab==="c"&&emUso(L[cf].nome)){aviso="Não dá para excluir: há estabelecimentos ou banners nesta categoria. Mude-os de categoria antes.";cf=null}else{L.splice(cf,1);cf=null;dirty=true;render();banners()}}else cf=+d.d}
+    else if(d.f!==undefined){const x=L[+d.f];if(!x.destaque&&L.filter(y=>y.destaque).length>=5)aviso="Já existem 5 destaques. Tire o destaque de um antes.";else{x.destaque=!x.destaque;dirty=true;render()}}
     else if(d.x)ed=null;
     else if(d.p){pub();return}
     paint()};
   $("panel").onsubmit=async ev=>{ev.preventDefault();const [L,F]=cur(),f=new FormData(ev.target),o=ed==="new"?{}:{...L[ed]};
-    const arq=f.get("img");if(arq&&arq.size){try{o.img=await reduz(arq)}catch{$("msg").textContent=" Não consegui ler essa imagem. Use JPG ou PNG.";return}}else if(f.has("semimg"))delete o.img;
+    for(const [k,,t] of F){if(t!=="img")continue;const arq=f.get(k);
+      if(arq&&arq.size){if(arq.size>5242880){$("msg").textContent=" Imagem muito grande. O máximo é 5 MB.";return}
+        try{o[k]=await reduz(arq,k==="logo")}catch{$("msg").textContent=" Não consegui ler essa imagem. Use JPG ou PNG.";return}}
+      else if(f.has("sem_"+k))delete o[k]}
     F.forEach(([k,,t])=>{if(t!=="img")o[k]=t==="chk"?f.has(k):t==="num"?+f.get(k)||0:String(f.get(k)).trim()});
     if(tab==="c"){const antigo=ed==="new"?null:L[ed].nome;
       if(!o.nome||L.some((c,i)=>c.nome.toLowerCase()===o.nome.toLowerCase()&&i!==ed)){aviso="Já existe uma categoria com esse nome.";paint();return}
       if(antigo&&antigo!==o.nome){D.estabelecimentos.forEach(x=>{if(x.categoria===antigo)x.categoria=o.nome});D.banners.forEach(x=>{if(x.cat===antigo)x.cat=o.nome});if(cat===antigo)cat=o.nome}}
     if(tab==="e")o.whatsapp=o.whatsapp.replace(/\D/g,"");
+    if(tab==="e"&&o.destaque&&L.filter((x,i)=>x.destaque&&i!==ed).length>=5){aviso="Já existem 5 destaques. Tire o destaque de um antes de marcar este.";paint();return}
     if(ed==="new"){if(tab==="e")o.id="a"+Date.now();else if(tab==="b")o.cls="s"+(L.length%5+1);L.push(o)}else L[ed]=o;
     ed=null;dirty=true;render();banners();paint()}}
-async function reduz(file){
+async function reduz(file,logo){
+  if(logo){const i=await createImageBitmap(file),S=256,k=Math.min(1,S/Math.max(i.width,i.height)),w=Math.round(i.width*k),h=Math.round(i.height*k),c=document.createElement("canvas"),x=c.getContext("2d");
+    c.width=c.height=S;x.fillStyle="#fff";x.fillRect(0,0,S,S);x.drawImage(i,Math.round((S-w)/2),Math.round((S-h)/2),w,h);return c.toDataURL("image/jpeg",.85)}
   const i=await createImageBitmap(file),k=Math.min(1,1000/i.width),c=document.createElement("canvas");
   c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);
   return c.toDataURL("image/jpeg",.75);
