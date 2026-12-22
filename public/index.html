@@ -69,6 +69,9 @@ footer{color:var(--mut);font-size:.85rem;padding:24px 0}
 .tit{font-weight:700;color:var(--mut);font-size:.9rem;margin:6px 0 0}
 .adm small{color:var(--mut);font-size:.78rem}
 .adm .row .logo{width:26px;height:26px;border-radius:6px;vertical-align:middle}
+.subs{display:flex;gap:8px;overflow-x:auto;padding:0 0 10px}.subs[hidden]{display:none}
+.subs button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:999px;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer}
+.subs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 </style>
 </head>
 <body>
@@ -78,6 +81,7 @@ footer{color:var(--mut);font-size:.85rem;padding:24px 0}
   <section id="panel" hidden=""></section>
   <nav id="nav"></nav>
   <div class="cats" id="chips"></div>
+  <div class="subs" id="subs" hidden></div>
   <div class="tit" id="tit"></div>
   <div class="grid" id="grid"></div>
   <footer>Quer divulgar seu negócio? Fale com a gente pelo <span id="fw">WhatsApp</span>.<br><button id="cd" type="button" class="btn" style="margin:10px 0 0;padding:8px 14px">📣 Cadastre seu comércio</button>
@@ -122,7 +126,7 @@ async function servidor(){
 }
 let CATS=[];const mkCats=()=>{CATS=[["","Todos","✨"],...D.categorias.map(c=>[c.nome,c.nome,c.emoji])]};
 const FILTROS=[["parceiros","Todos parceiros"],["promocoes","Promoções"],["vendidos","Mais vendidos"],["frete","Frete grátis"],["pedidos","Mais pedidos"]];
-let D={banners:[],estabelecimentos:[]},filtro="parceiros",cat="",busca="",slide=0,timer;
+let D={banners:[],estabelecimentos:[]},filtro="parceiros",cat="",sub="",busca="",slide=0,timer;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
@@ -138,7 +142,7 @@ function setFiltro(k){filtro=k;document.querySelectorAll("#nav button").forEach(
 function banners(){
   $("track").innerHTML=D.banners.map(b=>`<div class="slide ${esc(b.cls)}" style="background:${String(b.img||"").startsWith("data:image/")?`linear-gradient(#0007,#0007),url('${esc(b.img)}') center/cover`:esc(b.cor)}" data-c="${esc(b.cat)}"><div class="txt"><span class="sel">${esc(b.selo)}</span><h2>${esc(b.titulo)}</h2><p>${esc(b.texto)}</p><span class="cta">Ver parceiro</span></div><div class="big" aria-hidden="true">${b.img?"":esc(b.emoji)}</div></div>`).join("");
   $("dots").innerHTML=D.banners.map((_,i)=>`<i data-i="${i}"></i>`).join("");
-  $("track").onclick=e=>{const c=e.target.closest(".slide")?.dataset.c;if(c!==undefined){setFiltro("parceiros");cat=c;render();$("chips").scrollIntoView({behavior:"smooth",block:"nearest"})}};
+  $("track").onclick=e=>{const c=e.target.closest(".slide")?.dataset.c;if(c!==undefined){setFiltro("parceiros");cat=c;sub="";render();$("chips").scrollIntoView({behavior:"smooth",block:"nearest"})}};
   $("dots").onclick=e=>{if(e.target.dataset.i)go(+e.target.dataset.i)};
   go(0);
 }
@@ -161,6 +165,7 @@ function lista(){
   if(filtro==="vendidos")l=l.filter(e=>e.maisVendido);
   if(filtro==="frete")l=l.filter(e=>e.freteGratis);
   if(cat)l=l.filter(e=>e.categoria===cat);
+  if(cat&&sub)l=l.filter(e=>e.sub===sub);
   if(filtro==="pedidos")l=[...l].sort((a,b)=>b.pedidos-a.pedidos).slice(0,10);
   if(filtro==="parceiros")l=l.filter(e=>e.parceiro);
   return l;
@@ -169,23 +174,29 @@ function render(){
   mkCats();if(cat&&!CATS.some(c=>c[0]===cat))cat="";
   const ch=$("chips");if(ch){
     ch.innerHTML=CATS.map(([k,t,i])=>`<button data-c="${esc(k)}" class="${k===cat?"on":""}"><span class="ic" aria-hidden="true">${i}</span>${esc(t)}</button>`).join("");
-    ch.onclick=e=>{const b=e.target.closest("button");if(b){cat=b.dataset.c;render()}};
+    ch.onclick=e=>{const b=e.target.closest("button");if(b){cat=b.dataset.c;sub="";render()}};
   }
+  const ss=(D.categorias.find(c=>c.nome===cat)||{}).subs||[];if(sub&&!ss.includes(sub))sub="";
+  const sb=$("subs");if(sb){sb.hidden=!ss.length;sb.innerHTML=ss.length?[["","Todos"],...ss.map(x=>[x,x])].map(([k,t])=>`<button type="button" data-u="${esc(k)}" class="${k===sub?"on":""}">${esc(t)}</button>`).join(""):"";
+    sb.onclick=e=>{const b=e.target.closest("button");if(b){sub=b.dataset.u;render()}}}
   const l=lista();
-  const tt=$("tit");if(tt)tt.textContent=cat?cat:busca?"Resultados da busca":"⭐ Destaques · toque em uma categoria para ver todos os comércios";
-  $("grid").innerHTML=l.length?l.map(e=>`<article class="card"><div class="top">${ico(e)}<div><h3>${esc(e.nome)}</h3><span class="cat">${esc(e.categoria)}</span></div></div>
+  const tt=$("tit");if(tt)tt.textContent=cat?(sub?cat+" · "+sub:cat):busca?"Resultados da busca":"⭐ Destaques · toque em uma categoria para ver todos os comércios";
+  $("grid").innerHTML=l.length?l.map(e=>`<article class="card"><div class="top">${ico(e)}<div><h3>${esc(e.nome)}</h3><span class="cat">${esc(e.categoria)}${e.sub?" · "+esc(e.sub):""}</span></div></div>
   <div>${e.destaque?'<span class="tag">⭐ Destaque</span>':""}${e.promocao?'<span class="tag">Promoção</span>':""}${e.maisVendido?'<span class="tag">Mais vendido</span>':""}${e.freteGratis?'<span class="tag">Frete grátis</span>':""}</div>
   <div>${esc(e.descricao)}</div>${e.oferta?`<div class="oferta">${esc(e.oferta)}</div>`:""}<div class="cat">${esc(e.endereco)}</div>
   ${estrelas(e)}${acoes(e)}</article>`).join(""):'<p class="empty">Nenhum comércio encontrado para este filtro.</p>';
 }
-const FE=[["nome","Nome"],["categoria","Categoria","sel"],["descricao","Descrição"],["oferta","Oferta (opcional)"],["endereco","Endereço"],["whatsapp","WhatsApp (55 + DDD + número)"],["instagram","Instagram (@usuario)"],["logo","🖼️ Logo da empresa (substitui o emoji)","img","Tamanho ideal: 400×400 px (quadrado). JPG ou PNG, até 5 MB. O sistema reduz sozinho."],["emoji","Emoji (aparece só se não tiver logo)"],["pedidos","Pedidos","num"],["parceiro","Parceiro (aparece em Todos parceiros)","chk"],["destaque","⭐ Destaque na tela inicial (anúncio pago, máx. 5)","chk"],["promocao","Promoção","chk"],["maisVendido","Mais vendido","chk"],["freteGratis","Frete grátis","chk"]];
+const FE=[["nome","Nome"],["categoria","Categoria","sel"],["sub","Subcategoria (opcional)","subsel"],["descricao","Descrição"],["oferta","Oferta (opcional)"],["endereco","Endereço"],["whatsapp","WhatsApp (55 + DDD + número)"],["instagram","Instagram (@usuario)"],["logo","🖼️ Logo da empresa (substitui o emoji)","img","Tamanho ideal: 400×400 px (quadrado). JPG ou PNG, até 5 MB. O sistema reduz sozinho."],["emoji","Emoji (aparece só se não tiver logo)"],["pedidos","Pedidos","num"],["parceiro","Parceiro (aparece em Todos parceiros)","chk"],["destaque","⭐ Destaque na tela inicial (anúncio pago, máx. 5)","chk"],["promocao","Promoção","chk"],["maisVendido","Mais vendido","chk"],["freteGratis","Frete grátis","chk"]];
 const FB=[["selo","Selo (ex.: Parceiro Delivery)"],["titulo","Título"],["texto","Texto"],["emoji","Emoji"],["cat","Categoria","sel"],["cor","Cor","cor"],["img","📤 Enviar imagem do computador","img","Tamanho ideal: 1000×400 px (horizontal). JPG ou PNG, até 5 MB."]];
-const FC=[["nome","Nome da categoria"],["emoji","Emoji (ex.: 🍕)"]];
+const FC=[["nome","Nome da categoria"],["emoji","Emoji (ex.: 🍕)"],["subs","Subcategorias (separe por vírgula. Ex.: Pizzaria, Hamburgueria, Sorveteria)","subs"]];
 const CORES=[["Vermelho","linear-gradient(120deg,#b91c1c,#f97316)"],["Verde","linear-gradient(120deg,#047857,#34d399)"],["Azul","linear-gradient(120deg,#14213d,#3b5bdb)"],["Rosa","linear-gradient(120deg,#9d174d,#c084fc)"],["Turquesa","linear-gradient(120deg,#0e7490,#22d3ee)"],["Dourado","linear-gradient(120deg,#b45309,#fbbf24)"]];
 let tab="e",ed=null,cf=null,dirty=false,AP,aviso="";
 const cur=()=>tab==="e"?[D.estabelecimentos,FE]:tab==="c"?[D.categorias,FC]:[D.banners,FB];
 const emUso=n=>D.estabelecimentos.some(e=>e.categoria===n)||D.banners.some(b=>b.cat===n);
-function fld([k,t,ty,h],v){const n=`name="${k}"`;
+const subOpts=(c,v)=>{const l=(D.categorias.find(x=>x.nome===c)||{}).subs||[];return `<option value="">(sem subcategoria)</option>`+l.map(x=>`<option value="${esc(x)}" ${x===v?"selected":""}>${esc(x)}</option>`).join("")};
+function fld([k,t,ty,h],v,it){const n=`name="${k}"`;
+  if(ty==="subsel")return `<label>${t}<select ${n}>${subOpts((it&&it.categoria)||(CATS[1]||[])[0],v)}</select></label>`;
+  if(ty==="subs")return `<label>${t}<input ${n} type="text" value="${esc((v||[]).join(", "))}"></label>`;
   if(ty==="chk")return `<label class="ck"><input type="checkbox" ${n} ${v?"checked":""}> ${t}</label>`;
   if(ty==="img")return `<label>${t}<input type="file" name="${k}" accept="image/*">${h?`<small>${h}</small>`:""}${v?`<span class="ck"><input type="checkbox" name="sem_${k}"> Remover imagem atual</span>`:""}</label>`;
   if(ty==="sel")return `<label>${t}<select ${n}>${CATS.slice(1).map(c=>`<option value="${esc(c[0])}" ${c[0]===v?"selected":""}>${esc(c[0])}</option>`).join("")}</select></label>`;
@@ -195,7 +206,7 @@ function paint(){mkCats();const [L,F]=cur(),it=ed==="new"?(tab==="e"?{parceiro:t
   $("panel").innerHTML=`<div class="adm"><div>${[["e","Estabelecimentos"],["b","Banners"],["c","Categorias"]].map(([k,t])=>`<button type="button" data-t="${k}" class="${k===tab?"on":""}">${t}</button>`).join("")}</div>
   ${tab==="e"?`<div class="cat">⭐ Destaques na tela inicial: ${L.filter(x=>x.destaque).length}/5</div>`:""}
   ${L.map((x,i)=>`<div class="row"><span>${x.logo?`<img class="logo" src="${esc(x.logo)}" alt="">`:esc(x.emoji)} ${esc(x.nome||x.titulo)}</span><span>${tab==="e"?`<button type="button" data-f="${i}" aria-label="Destaque" title="Destaque" class="${x.destaque?"on":""}">${x.destaque?"⭐":"☆"}</button>`:""}<button type="button" data-e="${i}">Editar</button><button type="button" data-d="${i}">${cf===i?"Confirmar?":"Excluir"}</button></span></div>`).join("")}
-  ${ed===null?`<div><button type="button" data-e="new">+ Adicionar</button></div>`:`<form id="f">${F.map(f=>fld(f,it[f[0]])).join("")}<div><button class="on">Salvar</button><button type="button" data-x="1">Cancelar</button></div></form>`}
+  ${ed===null?`<div><button type="button" data-e="new">+ Adicionar</button></div>`:`<form id="f">${F.map(f=>fld(f,it[f[0]],it)).join("")}<div><button class="on">Salvar</button><button type="button" data-x="1">Cancelar</button></div></form>`}
   <div><button type="button" data-p="1" class="pub">Publicar alterações${dirty?" ●":""}</button><span id="msg" role="status">${esc(aviso)}</span></div></div>`}
 async function pub(){$("msg").textContent=" Publicando…";
   try{await api({acao:"salvar",senha:SENHA,dados:D});dirty=false;aviso=" Publicado!";paint()}catch(e){$("msg").textContent=" "+e.message}}
@@ -215,15 +226,17 @@ async function admin(){let u,dono=false;
     else if(d.x)ed=null;
     else if(d.p){pub();return}
     paint()};
+  $("panel").onchange=e=>{if(tab==="e"&&e.target.name==="categoria"){const x=$("panel").querySelector('select[name="sub"]');if(x)x.innerHTML=subOpts(e.target.value,"")}};
   $("panel").onsubmit=async ev=>{ev.preventDefault();const [L,F]=cur(),f=new FormData(ev.target),o=ed==="new"?{}:{...L[ed]};
     for(const [k,,t] of F){if(t!=="img")continue;const arq=f.get(k);
       if(arq&&arq.size){if(arq.size>5242880){$("msg").textContent=" Imagem muito grande. O máximo é 5 MB.";return}
         try{o[k]=await reduz(arq,k==="logo")}catch{$("msg").textContent=" Não consegui ler essa imagem. Use JPG ou PNG.";return}}
       else if(f.has("sem_"+k))delete o[k]}
-    F.forEach(([k,,t])=>{if(t!=="img")o[k]=t==="chk"?f.has(k):t==="num"?+f.get(k)||0:String(f.get(k)).trim()});
+    F.forEach(([k,,t])=>{if(t==="subs")o[k]=[...new Set(String(f.get(k)).split(",").map(x=>x.trim()).filter(Boolean))];else if(t!=="img")o[k]=t==="chk"?f.has(k):t==="num"?+f.get(k)||0:String(f.get(k)).trim()});
     if(tab==="c"){const antigo=ed==="new"?null:L[ed].nome;
       if(!o.nome||L.some((c,i)=>c.nome.toLowerCase()===o.nome.toLowerCase()&&i!==ed)){aviso="Já existe uma categoria com esse nome.";paint();return}
-      if(antigo&&antigo!==o.nome){D.estabelecimentos.forEach(x=>{if(x.categoria===antigo)x.categoria=o.nome});D.banners.forEach(x=>{if(x.cat===antigo)x.cat=o.nome});if(cat===antigo)cat=o.nome}}
+      if(antigo&&antigo!==o.nome){D.estabelecimentos.forEach(x=>{if(x.categoria===antigo)x.categoria=o.nome});D.banners.forEach(x=>{if(x.cat===antigo)x.cat=o.nome});if(cat===antigo)cat=o.nome}
+      let perdeu=0;D.estabelecimentos.forEach(x=>{if(x.categoria===o.nome&&x.sub&&!o.subs.includes(x.sub)){x.sub="";perdeu++}});if(perdeu)aviso=perdeu+" comércio(s) ficaram sem subcategoria, porque ela foi removida da lista."}
     if(tab==="e")o.whatsapp=o.whatsapp.replace(/\D/g,"");
     if(tab==="e"&&o.destaque&&L.filter((x,i)=>x.destaque&&i!==ed).length>=5){aviso="Já existem 5 destaques. Tire o destaque de um antes de marcar este.";paint();return}
     if(ed==="new"){if(tab==="e")o.id="a"+Date.now();else if(tab==="b")o.cls="s"+(L.length%5+1);L.push(o)}else L[ed]=o;
