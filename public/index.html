@@ -88,6 +88,7 @@ footer{color:var(--mut);font-size:.85rem;padding:24px 0}
 .dias{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:var(--mut)}.dias>span,.dias>small{width:100%}
 .vb{width:100%;background:var(--acc);color:var(--bg);border:0;border-radius:10px;padding:9px;font:inherit;font-weight:700;cursor:pointer}
 .tit .vb{width:auto;padding:5px 12px;margin-left:6px}
+.btn.lk{background:var(--ink);color:var(--bg)}
 </style>
 </head>
 <body>
@@ -114,10 +115,13 @@ const SAMPLE=JSON.parse(document.getElementById("dados").textContent);
 const GUIA_WHATS="5535997172554"; // WhatsApp do guia para quem quer divulgar: 55 + DDD + número, só dígitos
 const waOk=n=>/^55[1-9]\d{9,10}$/.test(String(n||"").replace(/\D/g,""));
 const igUser=s=>{const u=String(s||"").trim().replace(/^.*instagram\.com\//i,"").replace(/^@/,"").replace(/[/?#].*$/,"");return /^[A-Za-z0-9._]{1,30}$/.test(u)?u:""};
+const urlNorm=u=>{u=String(u||"").trim();if(!u)return "";if(!/^[a-z][a-z0-9+.-]*:/i.test(u))u="https://"+u;try{const x=new URL(u);return /^https?:$/.test(x.protocol)&&x.hostname.includes(".")?x.href:""}catch{return ""}};
+const LINKS=[["cardapio","🍽️ Cardápio","Cardápio"],["catalogo","🛍️ Catálogo","Catálogo"],["agenda","🗓️ Agendar","Agendamento"]];
 function acoes(e){
   const wa=String(e.whatsapp||"").replace(/\D/g,""),ig=igUser(e.instagram),b=[];
   if(waOk(wa))b.push(`<a class="btn wa" target="_blank" rel="noopener" aria-label="WhatsApp de ${esc(e.nome)}" href="https://wa.me/${wa}?text=${encodeURIComponent("Olá! Vi vocês no Guia Comercial Alfenas.")}">WhatsApp</a>`);
   if(ig)b.push(`<a class="btn ig" target="_blank" rel="noopener" aria-label="Instagram de ${esc(e.nome)}" href="https://instagram.com/${ig}">Instagram</a>`);
+  LINKS.forEach(([k,t,n])=>{const u=urlNorm(e[k]);if(u)b.push(`<a class="btn lk" target="_blank" rel="noopener" aria-label="${n} de ${esc(e.nome)}" href="${esc(u)}">${t}</a>`)});
   const end=String(e.endereco||"").trim();
   if(end)b.push(`<a class="btn go" target="_blank" rel="noopener" aria-label="Rota até ${esc(e.nome)}" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(end+", Alfenas - MG")}">📍 Como chegar</a>`);
   return b.length?`<div class="acts">${b.join("")}</div>`:"";
@@ -239,7 +243,7 @@ function render(){
   const vv=vista==="vendidos";["bn","nav","chips","tit","grid"].forEach(id=>{$(id).hidden=vv});if(vv)$("subs").hidden=true;
   $("vend").hidden=!vv;vendidos();
 }
-const FE=[["nome","Nome"],["categoria","Categoria","sel"],["sub","Subcategoria (opcional)","subsel"],["descricao","Descrição"],["oferta","Oferta (opcional)"],["endereco","Endereço"],["abre","🕗 Abre às (opcional)","time","Deixe os dois horários vazios para não mostrar horário."],["fecha","🕕 Fecha às (opcional)","time"],["dias","📅 Dias de funcionamento (opcional)","dias","Marque os dias em que abre. Se não marcar nenhum, vale todos os dias."],["whatsapp","WhatsApp (55 + DDD + número)"],["instagram","Instagram (@usuario)"],["logo","🖼️ Logo da empresa (substitui o emoji)","img","Tamanho ideal: 400×400 px (quadrado). JPG ou PNG, até 5 MB. O sistema reduz sozinho."],["emoji","Emoji (aparece só se não tiver logo)"],["pedidos","Pedidos","num"],["parceiro","Parceiro (aparece em Todos parceiros)","chk"],["destaque","⭐ Destaque na tela inicial (anúncio pago, máx. 5)","chk"],["promocao","Promoção","chk"],["maisVendido","Selo \"Mais vendido\" no card do comércio","chk"],["freteGratis","Frete grátis","chk"]];
+const FE=[["nome","Nome"],["categoria","Categoria","sel"],["sub","Subcategoria (opcional)","subsel"],["descricao","Descrição"],["oferta","Oferta (opcional)"],["endereco","Endereço"],["abre","🕗 Abre às (opcional)","time","Deixe os dois horários vazios para não mostrar horário."],["fecha","🕕 Fecha às (opcional)","time"],["dias","📅 Dias de funcionamento (opcional)","dias","Marque os dias em que abre. Se não marcar nenhum, vale todos os dias."],["whatsapp","WhatsApp (55 + DDD + número)"],["instagram","Instagram (@usuario)"],["cardapio","🍽️ Link do cardápio (opcional)"],["catalogo","🛍️ Link do catálogo (opcional)"],["agenda","🗓️ Link de agendamento (opcional)"],["logo","🖼️ Logo da empresa (substitui o emoji)","img","Tamanho ideal: 400×400 px (quadrado). JPG ou PNG, até 5 MB. O sistema reduz sozinho."],["emoji","Emoji (aparece só se não tiver logo)"],["pedidos","Pedidos","num"],["parceiro","Parceiro (aparece em Todos parceiros)","chk"],["destaque","⭐ Destaque na tela inicial (anúncio pago, máx. 5)","chk"],["promocao","Promoção","chk"],["maisVendido","Selo \"Mais vendido\" no card do comércio","chk"],["freteGratis","Frete grátis","chk"]];
 const FB=[["selo","Selo (ex.: Parceiro Delivery)"],["titulo","Título"],["texto","Texto"],["emoji","Emoji"],["cat","Categoria","sel"],["cor","Cor","cor"],["img","📤 Enviar imagem do computador","img","Tamanho ideal: 1000×400 px (horizontal). JPG ou PNG, até 5 MB."]];
 const FC=[["nome","Nome da categoria"],["emoji","Emoji (ex.: 🍕)"],["subs","Subcategorias (separe por vírgula. Ex.: Pizzaria, Hamburgueria, Sorveteria)","subs"]];
 const FP=[["nome","Nome do produto (aparece para o cliente)"],["preco","Preço (R$)","preco"],["img","📤 Foto do produto","img","Tamanho ideal: 600×600 px (quadrado). JPG ou PNG, até 5 MB. O sistema reduz sozinho."],["loja","Loja (comércio cadastrado no guia)","lojasel"],["ativo","Mostrar em Mais vendidos","chk"]];
@@ -298,7 +302,8 @@ async function admin(){let u,dono=false;
       if(!o.nome||L.some((c,i)=>c.nome.toLowerCase()===o.nome.toLowerCase()&&i!==ed)){aviso="Já existe uma categoria com esse nome.";paint();return}
       if(antigo&&antigo!==o.nome){D.estabelecimentos.forEach(x=>{if(x.categoria===antigo)x.categoria=o.nome});D.banners.forEach(x=>{if(x.cat===antigo)x.cat=o.nome});if(cat===antigo)cat=o.nome}
       let perdeu=0;D.estabelecimentos.forEach(x=>{if(x.categoria===o.nome&&x.sub&&!o.subs.includes(x.sub)){x.sub="";perdeu++}});if(perdeu)aviso=perdeu+" comércio(s) ficaram sem subcategoria, porque ela foi removida da lista."}
-    if(tab==="e")o.whatsapp=o.whatsapp.replace(/\D/g,"");
+    if(tab==="e"){o.whatsapp=o.whatsapp.replace(/\D/g,"");
+      for(const [k,,n] of LINKS){const v=urlNorm(o[k]);if(o[k]&&!v){aviso="O link do "+n.toLowerCase()+" não parece válido. Cole o endereço completo, como https://...";paint();return}o[k]=v}}
     if(tab==="e"&&o.destaque&&L.filter((x,i)=>x.destaque&&i!==ed).length>=5){aviso="Já existem 5 destaques. Tire o destaque de um antes de marcar este.";paint();return}
     if(tab==="p"){if(!o.img){aviso="Envie a foto do produto.";paint();return}if(!o.loja){aviso="Escolha a loja do produto.";paint();return}if(ed==="new"&&L.length>=40){aviso="Limite de 40 produtos. Exclua algum antes de adicionar outro.";paint();return}}
     if(ed==="new"){if(tab==="e")o.id="a"+Date.now();else if(tab==="p")o.id="p"+Date.now();else if(tab==="b")o.cls="s"+(L.length%5+1);L.push(o)}else L[ed]=o;
