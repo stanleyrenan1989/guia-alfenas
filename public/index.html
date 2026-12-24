@@ -84,6 +84,8 @@ footer{color:var(--mut);font-size:.85rem;padding:24px 0}
 .pc{flex:0 0 150px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px}
 .pc img,.pc .ph{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:10px;display:grid;place-items:center;font-size:2rem}
 .pp{font-weight:800;font-size:1.05rem}
+.pn{font-size:.85rem;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dias{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:var(--mut)}.dias>span,.dias>small{width:100%}
 .vb{width:100%;background:var(--acc);color:var(--bg);border:0;border-radius:10px;padding:9px;font:inherit;font-weight:700;cursor:pointer}
 .tit .vb{width:auto;padding:5px 12px;margin-left:6px}
 </style>
@@ -96,10 +98,10 @@ footer{color:var(--mut);font-size:.85rem;padding:24px 0}
   <nav id="nav"></nav>
   <div class="cats" id="chips"></div>
   <div class="subs" id="subs" hidden></div>
-  <section id="vh" hidden><div class="vhead"><strong>🔥 Produtos mais vendidos</strong><a href="#mais-vendidos">Ver todos ›</a></div><div class="vrow" id="vrow"></div></section>
+  <section id="vh" hidden><div class="vhead"><strong>🔥 Mais vendidos</strong><a href="#mais-vendidos">Ver todos ›</a></div><div class="vrow" id="vrow"></div></section>
   <div class="tit" id="tit"></div>
   <div class="grid" id="grid"></div>
-  <section id="vend" hidden><div class="vhead"><a href="#">← Voltar ao guia</a></div><h2 style="margin:6px 0 12px;font-size:1.2rem">🔥 Produtos mais vendidos</h2><div class="vgrid" id="vgrid"></div></section>
+  <section id="vend" hidden><div class="vhead"><a href="#">← Voltar ao guia</a></div><h2 style="margin:6px 0 12px;font-size:1.2rem">🔥 Mais vendidos</h2><div class="vgrid" id="vgrid"></div></section>
   <footer>Quer divulgar seu negócio? Fale com a gente pelo <span id="fw">WhatsApp</span>.<br><button id="cd" type="button" class="btn" style="margin:10px 0 0;padding:8px 14px">📣 Cadastre seu comércio</button>
   <form id="cad" class="lg" hidden=""><input name="n" placeholder="Nome do estabelecimento" aria-label="Nome do estabelecimento" required><input name="e" placeholder="Endereço" aria-label="Endereço" required><input name="t" placeholder="Telefone com DDD" aria-label="Telefone" inputmode="tel" required><button class="btn" style="margin:0;padding:8px 14px">Enviar pelo WhatsApp</button></form><br><button id="lk" type="button" class="lk">🔒 Acesso restrito</button>
   <form id="lg" class="lg" hidden=""><input name="s" type="password" placeholder="Senha" autocomplete="current-password" aria-label="Senha" required><button class="btn" style="margin:0;padding:8px 14px">Entrar</button><span id="lm" role="status"></span></form></footer>
@@ -150,7 +152,7 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 async function init(){
   D=structuredClone(SAMPLE);D.categorias=D.categorias||[];D.produtos=D.produtos||[];vista=location.hash==="#mais-vendidos"?"vendidos":"home";
   $("nav").innerHTML=FILTROS.map(([k,t])=>`<button data-k="${k}">${t}</button>`).join("");
-  $("nav").onclick=e=>{const k=e.target.dataset.k;if(k)setFiltro(k)};
+  $("nav").onclick=e=>{const k=e.target.dataset.k;if(k==="vendidos")location.hash="#mais-vendidos";else if(k)setFiltro(k)};
   $("q").oninput=e=>{busca=e.target.value.toLowerCase();loja="";render()};
   $("tit").onclick=e=>{if(e.target.closest("button")){loja="";render()}};
   $("vrow").onclick=$("vgrid").onclick=ev=>{const b=ev.target.closest("button[data-l]");if(b)verLoja(b.dataset.l)};
@@ -174,12 +176,24 @@ function go(i){
   clearInterval(timer);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)timer=setInterval(()=>go(slide+1),5000);
 }
 const hm=t=>{const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||""));return m?+m[1]*60+ +m[2]:null};
-function horario(e){const a=hm(e.abre),f=hm(e.fecha);if(a===null||f===null||a===f)return "";
-  const p=new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()),
-  n=+p.find(x=>x.type==="hour").value*60+ +p.find(x=>x.type==="minute").value,ab=a<f?n>=a&&n<f:n>=a||n<f;
-  return `<div class="hr ${ab?"ok":"no"}">${ab?"🟢 Aberto agora · fecha às "+esc(e.fecha):"🔴 Fechado agora · abre às "+esc(e.abre)}</div>`}
+const DIAS=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"],ORD=[1,2,3,4,5,6,0];
+function agoraSP(){const p=new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()),g=t=>p.find(x=>x.type===t).value;
+  return {d:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday")),n:+g("hour")*60+ +g("minute")}}
+function resumoDias(ds){const out=[];let i=0;while(i<7){if(!ds.includes(ORD[i])){i++;continue}let j=i;while(j+1<7&&ds.includes(ORD[j+1]))j++;
+  out.push(j-i>=2?DIAS[ORD[i]]+" a "+DIAS[ORD[j]]:ORD.slice(i,j+1).map(k=>DIAS[k]).join(", "));i=j+1}return out.join(", ")}
+function horario(e){
+  const ds=Array.isArray(e.dias)?e.dias:[],a=hm(e.abre),f=hm(e.fecha),temH=a!==null&&f!==null&&a!==f,temD=ds.length>0&&ds.length<7;
+  if(!temH&&!temD)return "";
+  const {d,n}=agoraSP(),dia=k=>!temD||ds.includes((k+7)%7);
+  const ab=temH?(a<f?dia(d)&&n>=a&&n<f:(dia(d)&&n>=a)||(dia(d-1)&&n<f)):dia(d);
+  let st;
+  if(ab)st=temH?"🟢 Aberto agora · fecha às "+e.fecha:"🟢 Aberto hoje";
+  else{let q="";if(temH&&dia(d)&&n<a)q="hoje";else for(let k=1;k<=7;k++)if(dia(d+k)){q=k===1?"amanhã":DIAS[(d+k)%7];break}
+    st=(temH?"🔴 Fechado agora · abre ":"🔴 Fechado hoje · abre ")+q+(temH?" às "+e.abre:"")}
+  const sch=[temD?resumoDias(ds):"",temH?e.abre+" às "+e.fecha:""].filter(Boolean).join(" · ");
+  return `<div class="hr ${ab?"ok":"no"}">${esc(st)}</div><div class="cat">${esc(sch)}</div>`}
 const preco=v=>"R$ "+(+v||0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
-const pcard=p=>`<article class="pc">${String(p.img||"").startsWith("data:image/")?`<img src="${esc(p.img)}" alt="${esc(p.nome)}" loading="lazy">`:'<div class="ph" aria-hidden="true">🛍️</div>'}<div class="pp">${preco(p.preco)}</div><button type="button" class="vb" data-l="${esc(p.loja)}">Ver loja</button></article>`;
+const pcard=p=>`<article class="pc">${String(p.img||"").startsWith("data:image/")?`<img src="${esc(p.img)}" alt="" loading="lazy">`:'<div class="ph" aria-hidden="true">🛍️</div>'}<div class="pn">${esc(p.nome)}</div><div class="pp">${preco(p.preco)}</div><button type="button" class="vb" data-l="${esc(p.loja)}">Ver loja</button></article>`;
 function vendidos(){
   const L=D.produtos.filter(p=>p.ativo!==false&&D.estabelecimentos.some(e=>e.id===p.loja));
   const home=vista==="home"&&!cat&&!busca&&!loja&&L.length>0;
@@ -200,7 +214,6 @@ function lista(){
   if(loja)return D.estabelecimentos.filter(e=>e.id===loja);
   let l=(!cat&&!busca?destaques():D.estabelecimentos).filter(e=>(e.nome+e.categoria+e.descricao).toLowerCase().includes(busca));
   if(filtro==="promocoes")l=l.filter(e=>e.promocao);
-  if(filtro==="vendidos")l=l.filter(e=>e.maisVendido);
   if(filtro==="frete")l=l.filter(e=>e.freteGratis);
   if(cat)l=l.filter(e=>e.categoria===cat);
   if(cat&&sub)l=l.filter(e=>e.sub===sub);
@@ -226,16 +239,17 @@ function render(){
   const vv=vista==="vendidos";["bn","nav","chips","tit","grid"].forEach(id=>{$(id).hidden=vv});if(vv)$("subs").hidden=true;
   $("vend").hidden=!vv;vendidos();
 }
-const FE=[["nome","Nome"],["categoria","Categoria","sel"],["sub","Subcategoria (opcional)","subsel"],["descricao","Descrição"],["oferta","Oferta (opcional)"],["endereco","Endereço"],["abre","🕗 Abre às (opcional)","time","Deixe os dois horários vazios para não mostrar horário."],["fecha","🕕 Fecha às (opcional)","time"],["whatsapp","WhatsApp (55 + DDD + número)"],["instagram","Instagram (@usuario)"],["logo","🖼️ Logo da empresa (substitui o emoji)","img","Tamanho ideal: 400×400 px (quadrado). JPG ou PNG, até 5 MB. O sistema reduz sozinho."],["emoji","Emoji (aparece só se não tiver logo)"],["pedidos","Pedidos","num"],["parceiro","Parceiro (aparece em Todos parceiros)","chk"],["destaque","⭐ Destaque na tela inicial (anúncio pago, máx. 5)","chk"],["promocao","Promoção","chk"],["maisVendido","Mais vendido","chk"],["freteGratis","Frete grátis","chk"]];
+const FE=[["nome","Nome"],["categoria","Categoria","sel"],["sub","Subcategoria (opcional)","subsel"],["descricao","Descrição"],["oferta","Oferta (opcional)"],["endereco","Endereço"],["abre","🕗 Abre às (opcional)","time","Deixe os dois horários vazios para não mostrar horário."],["fecha","🕕 Fecha às (opcional)","time"],["dias","📅 Dias de funcionamento (opcional)","dias","Marque os dias em que abre. Se não marcar nenhum, vale todos os dias."],["whatsapp","WhatsApp (55 + DDD + número)"],["instagram","Instagram (@usuario)"],["logo","🖼️ Logo da empresa (substitui o emoji)","img","Tamanho ideal: 400×400 px (quadrado). JPG ou PNG, até 5 MB. O sistema reduz sozinho."],["emoji","Emoji (aparece só se não tiver logo)"],["pedidos","Pedidos","num"],["parceiro","Parceiro (aparece em Todos parceiros)","chk"],["destaque","⭐ Destaque na tela inicial (anúncio pago, máx. 5)","chk"],["promocao","Promoção","chk"],["maisVendido","Selo \"Mais vendido\" no card do comércio","chk"],["freteGratis","Frete grátis","chk"]];
 const FB=[["selo","Selo (ex.: Parceiro Delivery)"],["titulo","Título"],["texto","Texto"],["emoji","Emoji"],["cat","Categoria","sel"],["cor","Cor","cor"],["img","📤 Enviar imagem do computador","img","Tamanho ideal: 1000×400 px (horizontal). JPG ou PNG, até 5 MB."]];
 const FC=[["nome","Nome da categoria"],["emoji","Emoji (ex.: 🍕)"],["subs","Subcategorias (separe por vírgula. Ex.: Pizzaria, Hamburgueria, Sorveteria)","subs"]];
-const FP=[["nome","Nome do produto (só para você identificar)"],["preco","Preço (R$)","preco"],["img","📤 Foto do produto","img","Tamanho ideal: 600×600 px (quadrado). JPG ou PNG, até 5 MB. O sistema reduz sozinho."],["loja","Loja (comércio cadastrado no guia)","lojasel"],["ativo","Mostrar em Produtos mais vendidos","chk"]];
+const FP=[["nome","Nome do produto (aparece para o cliente)"],["preco","Preço (R$)","preco"],["img","📤 Foto do produto","img","Tamanho ideal: 600×600 px (quadrado). JPG ou PNG, até 5 MB. O sistema reduz sozinho."],["loja","Loja (comércio cadastrado no guia)","lojasel"],["ativo","Mostrar em Mais vendidos","chk"]];
 const CORES=[["Vermelho","linear-gradient(120deg,#b91c1c,#f97316)"],["Verde","linear-gradient(120deg,#047857,#34d399)"],["Azul","linear-gradient(120deg,#14213d,#3b5bdb)"],["Rosa","linear-gradient(120deg,#9d174d,#c084fc)"],["Turquesa","linear-gradient(120deg,#0e7490,#22d3ee)"],["Dourado","linear-gradient(120deg,#b45309,#fbbf24)"]];
 let tab="e",ed=null,cf=null,dirty=false,AP,aviso="";
 const cur=()=>tab==="e"?[D.estabelecimentos,FE]:tab==="c"?[D.categorias,FC]:tab==="p"?[D.produtos,FP]:[D.banners,FB];
 const emUso=n=>D.estabelecimentos.some(e=>e.categoria===n)||D.banners.some(b=>b.cat===n);
 const subOpts=(c,v)=>{const l=(D.categorias.find(x=>x.nome===c)||{}).subs||[];return `<option value="">(sem subcategoria)</option>`+l.map(x=>`<option value="${esc(x)}" ${x===v?"selected":""}>${esc(x)}</option>`).join("")};
 function fld([k,t,ty,h],v,it){const n=`name="${k}"`;
+  if(ty==="dias")return `<div class="dias"><span>${t}</span>${ORD.map(i=>`<label class="ck"><input type="checkbox" name="dia${i}" ${(v||[]).includes(i)?"checked":""}> ${DIAS[i]}</label>`).join("")}${h?`<small>${h}</small>`:""}</div>`;
   if(ty==="time")return `<label>${t}<input ${n} type="time" value="${esc(v)}">${h?`<small>${h}</small>`:""}</label>`;
   if(ty==="preco")return `<label>${t}<input ${n} type="number" step="0.01" min="0" value="${esc(v)}" required></label>`;
   if(ty==="lojasel")return `<label>${t}<select ${n}>${D.estabelecimentos.map(e=>`<option value="${esc(e.id)}" ${e.id===v?"selected":""}>${esc(e.nome)}</option>`).join("")}</select></label>`;
@@ -279,7 +293,7 @@ async function admin(){let u,dono=false;
       if(arq&&arq.size){if(arq.size>5242880){$("msg").textContent=" Imagem muito grande. O máximo é 5 MB.";return}
         try{o[k]=await reduz(arq,k==="logo"?256:tab==="p"?480:0)}catch{$("msg").textContent=" Não consegui ler essa imagem. Use JPG ou PNG.";return}}
       else if(f.has("sem_"+k))delete o[k]}
-    F.forEach(([k,,t])=>{if(t==="subs")o[k]=[...new Set(String(f.get(k)).split(",").map(x=>x.trim()).filter(Boolean))];else if(t!=="img")o[k]=t==="chk"?f.has(k):t==="num"||t==="preco"?+f.get(k)||0:String(f.get(k)).trim()});
+    F.forEach(([k,,t])=>{if(t==="dias")o[k]=[0,1,2,3,4,5,6].filter(i=>f.has("dia"+i));else if(t==="subs")o[k]=[...new Set(String(f.get(k)).split(",").map(x=>x.trim()).filter(Boolean))];else if(t!=="img")o[k]=t==="chk"?f.has(k):t==="num"||t==="preco"?+f.get(k)||0:String(f.get(k)).trim()});
     if(tab==="c"){const antigo=ed==="new"?null:L[ed].nome;
       if(!o.nome||L.some((c,i)=>c.nome.toLowerCase()===o.nome.toLowerCase()&&i!==ed)){aviso="Já existe uma categoria com esse nome.";paint();return}
       if(antigo&&antigo!==o.nome){D.estabelecimentos.forEach(x=>{if(x.categoria===antigo)x.categoria=o.nome});D.banners.forEach(x=>{if(x.cat===antigo)x.cat=o.nome});if(cat===antigo)cat=o.nome}
