@@ -151,7 +151,7 @@ async function servidor(){
     try{await api({acao:"nota",uid:UID,id:d.id,n:+d.s});NOTAS[UID]=v}catch{avMsg=d.id}pronto=true;render()};
 }
 let CATS=[];const mkCats=()=>{CATS=[["","Todos","✨"],...D.categorias.map(c=>[c.nome,c.nome,c.emoji])]};
-const FILTROS=[["parceiros","Todos parceiros"],["promocoes","Promoções"],["vendidos","Mais vendidos"],["frete","Frete grátis"],["pedidos","Mais pedidos"]];
+const FILTROS=[["parceiros","Todos os comércios"],["promocoes","Promoções"],["vendidos","Mais vendidos"],["frete","Frete grátis"],["pedidos","Mais pedidos"]];
 let D={banners:[],estabelecimentos:[]},filtro="parceiros",cat="",sub="",busca="",vista="home",loja="",slide=0,timer;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -212,7 +212,7 @@ function verLoja(id){setFiltro("parceiros");cat="";sub="";busca="";$("q").value=
   render();$("tit").scrollIntoView({behavior:"smooth",block:"start"})}
 const ico=e=>String(e.logo||"").startsWith("data:image/")?`<img class="logo" src="${esc(e.logo)}" alt="" width="48" height="48">`:`<span class="emoji">${esc(e.emoji)}</span>`;
 function destaques(){
-  const p=D.estabelecimentos.filter(e=>e.parceiro);
+  const p=D.estabelecimentos;
   let d=p.filter(e=>e.destaque);
   if(!d.length)d=[...p].sort((a,b)=>(b.pedidos||0)-(a.pedidos||0));
   return d.slice(0,5);
@@ -225,7 +225,6 @@ function lista(){
   if(cat)l=l.filter(e=>e.categoria===cat);
   if(cat&&sub)l=l.filter(e=>e.sub===sub);
   if(filtro==="pedidos")l=[...l].sort((a,b)=>b.pedidos-a.pedidos).slice(0,10);
-  if(filtro==="parceiros")l=l.filter(e=>e.parceiro);
   return l;
 }
 function render(){
@@ -246,7 +245,7 @@ function render(){
   const vv=vista==="vendidos";["bn","nav","chips","tit","grid"].forEach(id=>{$(id).hidden=vv});if(vv)$("subs").hidden=true;
   $("vend").hidden=!vv;vendidos();
 }
-const FE=[["nome","Nome"],["categoria","Categoria","sel"],["sub","Subcategoria (opcional)","subsel"],["descricao","Descrição"],["oferta","Oferta (opcional)"],["endereco","Endereço"],["abre","🕗 Abre às (opcional)","time","Deixe os dois horários vazios para não mostrar horário."],["fecha","🕕 Fecha às (opcional)","time"],["dias","📅 Dias de funcionamento (opcional)","dias","Marque os dias em que abre. Se não marcar nenhum, vale todos os dias."],["whatsapp","WhatsApp (55 + DDD + número)"],["instagram","Instagram (@usuario)"],["cardapio","🍽️ Link do cardápio (opcional)"],["catalogo","🛍️ Link do catálogo (opcional)"],["agenda","🗓️ Link de agendamento (opcional)"],["logo","🖼️ Logo da empresa (substitui o emoji)","img","Tamanho ideal: 400×400 px (quadrado). JPG ou PNG, até 5 MB. O sistema reduz sozinho."],["emoji","Emoji (aparece só se não tiver logo)"],["pedidos","Pedidos","num"],["parceiro","Parceiro (aparece em Todos parceiros)","chk"],["destaque","⭐ Destaque na tela inicial (anúncio pago, máx. 5)","chk"],["promocao","Promoção","chk"],["maisVendido","Selo \"Mais vendido\" no card do comércio","chk"],["freteGratis","Frete grátis","chk"]];
+const FE=[["nome","Nome"],["categoria","Categoria","sel"],["sub","Subcategoria (opcional)","subsel"],["descricao","Descrição"],["oferta","Oferta (opcional)"],["endereco","Endereço"],["abre","🕗 Abre às (opcional)","time","Deixe os dois horários vazios para não mostrar horário."],["fecha","🕕 Fecha às (opcional)","time"],["dias","📅 Dias de funcionamento (opcional)","dias","Marque os dias em que abre. Se não marcar nenhum, vale todos os dias."],["whatsapp","WhatsApp (55 + DDD + número)"],["instagram","Instagram (@usuario)"],["cardapio","🍽️ Link do cardápio (opcional)"],["catalogo","🛍️ Link do catálogo (opcional)"],["agenda","🗓️ Link de agendamento (opcional)"],["logo","🖼️ Logo da empresa (substitui o emoji)","img","Tamanho ideal: 400×400 px (quadrado). JPG ou PNG, até 5 MB. O sistema reduz sozinho."],["emoji","Emoji (aparece só se não tiver logo)"],["pedidos","Pedidos","num"],["destaque","⭐ Destaque na tela inicial (anúncio pago, máx. 5)","chk"],["promocao","Promoção","chk"],["maisVendido","Selo \"Mais vendido\" no card do comércio","chk"],["freteGratis","Frete grátis","chk"]];
 const FB=[["selo","Selo (ex.: Parceiro Delivery)"],["titulo","Título"],["texto","Texto"],["emoji","Emoji"],["cat","Categoria","sel"],["cor","Cor","cor"],["img","📤 Enviar imagem do computador","img","Tamanho ideal: 1000×400 px (horizontal). JPG ou PNG, até 5 MB."]];
 const FC=[["nome","Nome da categoria"],["emoji","Emoji (ex.: 🍕)"],["subs","Subcategorias (separe por vírgula. Ex.: Pizzaria, Hamburgueria, Sorveteria)","subs"]];
 const FP=[["nome","Nome do produto (aparece para o cliente)"],["preco","Preço (R$)","preco"],["img","📤 Foto do produto","img","Tamanho ideal: 600×600 px (quadrado). JPG ou PNG, até 5 MB. O sistema reduz sozinho."],["loja","Loja (comércio cadastrado no guia)","lojasel"],["ativo","Mostrar em Mais vendidos","chk"]];
@@ -267,7 +266,7 @@ function fld([k,t,ty,h],v,it){const n=`name="${k}"`;
   if(ty==="sel")return `<label>${t}<select ${n}>${CATS.slice(1).map(c=>`<option value="${esc(c[0])}" ${c[0]===v?"selected":""}>${esc(c[0])}</option>`).join("")}</select></label>`;
   if(ty==="cor")return `<label>${t}<select ${n}>${CORES.map(c=>`<option value="${esc(c[1])}" ${c[1]===v?"selected":""}>${c[0]}</option>`).join("")}</select></label>`;
   return `<label>${t}<input ${n} type="${ty==="num"?"number":"text"}" value="${esc(v)}" ${k==="nome"||k==="titulo"?"required":""}></label>`}
-function paint(){mkCats();const [L,F]=cur(),it=ed==="new"?(tab==="e"?{parceiro:true}:tab==="p"?{ativo:true}:{}):L[ed];
+function paint(){mkCats();const [L,F]=cur(),it=ed==="new"?(tab==="e"?{}:tab==="p"?{ativo:true}:{}):L[ed];
   $("panel").innerHTML=`<div class="adm"><div>${[["e","Estabelecimentos"],["b","Banners"],["c","Categorias"],["p","Produtos"]].map(([k,t])=>`<button type="button" data-t="${k}" class="${k===tab?"on":""}">${t}</button>`).join("")}</div>
   ${tab==="e"?`<div class="cat">⭐ Destaques na tela inicial: ${L.filter(x=>x.destaque).length}/5</div>`:""}
   ${tab==="p"?`<div class="cat">Produtos: ${L.length}/40 · 👁️ liga/desliga · ▲ sobe na lista</div>`:""}
